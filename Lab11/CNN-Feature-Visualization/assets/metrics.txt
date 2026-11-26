@@ -1,0 +1,49 @@
+ACTIVATION STATISTICS
+Filter                        min(A)    max(A)  neg% in A  zero% in B   max(C)   max(D)  mean(C)  mean(D)
+Horizontal Edge (Sobel)       -3.282     3.349      48.64       49.23    3.349    2.620    0.210    0.128
+Vertical Edge (Sobel)         -3.780     3.631      49.38       52.50    3.631    2.953    0.196    0.114
+Sharpen                       -0.839     1.859       6.87        6.92    1.859    1.496    0.661    0.566
+Gaussian Blur                  0.000     0.999       0.00        0.00    0.999    0.998    0.586    0.558
+Emboss                        -2.718     3.667      13.46       13.48    3.667    2.997    0.764    0.621
+
+ACTIVATION VALUE RANGES (Horizontal Edge)
+ReLU        : min=0.000  max=3.349
+Leaky ReLU  : min=-0.328  max=3.349
+Sigmoid     : min=0.036  max=0.966
+Sigmoid value at flat region (x=0): 0.500
+
+TEXT ON WHITE DEMO (4x4 patch, one dark stroke row = 0, background = 255)
+Max pooling output     : [255.0, 255.0, 255.0, 255.0]
+Average pooling output : [127.5, 127.5, 255.0, 255.0]
+
+ORDER INVARIANCE
+Patch [[-3,2],[-5,-1]] -> ReLU->MaxPool = 2.0, MaxPool->ReLU = 2.0
+Horizontal Edge (Sobel)    identical outputs (full image): True
+Vertical Edge (Sobel)      identical outputs (full image): True
+Sharpen                    identical outputs (full image): True
+Gaussian Blur              identical outputs (full image): True
+Emboss                     identical outputs (full image): True
+ReLU operations: before pooling = 180224, after pooling = 45056
+
+MANUAL PARAMETER AUDIT
+Model A (3x3 kernels, Max Pooling)
+Conv1 = (3 x 3 x 3 + 1) x 5 = (27 + 1) x 5 = 140
+Conv2 = (3 x 3 x 5 + 1) x 10 = (45 + 1) x 10 = 460
+Dense = (10 + 1) x 10 = 110
+Total = 140 + 460 + 110 = 710
+
+Model B (5x5 kernels, Average Pooling)
+Conv1 = (5 x 5 x 3 + 1) x 5 = (75 + 1) x 5 = 380
+Conv2 = (5 x 5 x 5 + 1) x 10 = (125 + 1) x 10 = 1260
+Dense = (10 + 1) x 10 = 110
+Total = 380 + 1260 + 110 = 1750
+
+FRAMEWORK COUNT
+Model A: manual = 710, code = 710, match = True
+Model B: manual = 1750, code = 1750, match = True
+Parameter increase A -> B: 146.48%
+
+RECEPTIVE FIELD: ONE 5x5 LAYER vs TWO STACKED 3x3 LAYERS (same Cin = Cout = C)
+C =  3: 5x5 = 228, two 3x3 = 168, saved = 60 (26.3%)
+C =  5: 5x5 = 630, two 3x3 = 460, saved = 170 (27.0%)
+C = 10: 5x5 = 2510, two 3x3 = 1820, saved = 690 (27.5%)
