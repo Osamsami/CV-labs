@@ -1,0 +1,3 @@
+Image Size,Patch Tokens,Tokens incl. [CLS],QK^T Entries
+32 x 32,64,65,4225
+64 x 64,256,257,66049

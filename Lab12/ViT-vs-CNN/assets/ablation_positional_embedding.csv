@@ -1,0 +1,4 @@
+Model,Original (%),Shuffled (%),Drop (%)
+CNN,74.2,46.8,27.4
+Mini-ViT (with Epos),66.0,64.6,1.4
+Mini-ViT (Epos = 0),59.4,59.4,0.0
