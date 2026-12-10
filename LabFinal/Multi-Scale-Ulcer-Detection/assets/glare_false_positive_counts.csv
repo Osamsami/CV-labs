@@ -1,0 +1,4 @@
+Detector,glare_induced_FP
+Classical (HOG/SVM),1025
+CNN (YOLOv8s),7
+Transformer (RT-DETR-L),68
