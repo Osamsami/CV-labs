@@ -1,8 +1,10 @@
 # Computer Vision Lab Series
 
-Production-grade Computer Vision experiments for the Computer Vision lab course, Semester 7, BS Artificial Intelligence, COMSATS University Islamabad, Wah Campus.
+> **Lab 09 correction.** The original VisionEvac spatial results are withdrawn. [Read the correction and updated evidence](Lab09/Abstract-Intro-CFC-Paper/README.md) before citing the historical PDF.
 
-The series starts with CNN transfer learning on skin lesion images, moves through image filtering and edge detection, then hand-crafted features (HOG and SIFT), a genetic algorithm for feature selection, a mid exam, a short research paper, and finally a comparison of six regression algorithms. Most labs compare several methods under the same data split and the same metrics, to see what each technique actually does.
+Academic experiments for the Computer Vision lab course, Semester 7, BS Artificial Intelligence, COMSATS University Islamabad, Wah Campus.
+
+The series starts with CNN transfer learning on skin lesion images, moves through image filtering and edge detection, then hand-crafted features (HOG and SIFT), a genetic algorithm for feature selection, a mid exam, a short research paper, six regression algorithms, CNN feature visualization, ViT comparisons and multi-scale ulcer detection. Most labs compare several methods under the same data split and the same metrics, to see what each technique actually does.
 
 ## Contents
 
@@ -23,7 +25,7 @@ The series starts with CNN transfer learning on skin lesion images, moves throug
 | Purpose | Entry point to the repository: what each lab is about, how it ended, and where the full details are. |
 | Depth | Short summaries only. Tasks, tables, figures and answers are in the README inside each lab folder. |
 | Folder convention | Each lab is in `LabNN/<Lab-Name>/` with a notebook, a `README.md` and an `assets/` folder holding the figures and CSV tables saved from the actual run. |
-| Numbering | There is no Lab 08. The mid exam (`LabMid`) took its place, so the order is Lab07, LabMid, Lab09, Lab10. |
+| Numbering | There is no Lab 08. The mid exam (`LabMid`) took its place, so the order is Lab07, LabMid, Lab09, Lab10, Lab11, Lab12, LabFinal. |
 | Type labels | **Lab** = regular lab, **Assignment** = graded lab assignment, **Exam** = lab mid exam, **Paper** = paper-writing task. |
 | Source of numbers | Results quoted here are taken from the lab READMEs, which were written from real runs. |
 | Last updated | November 2026 |
@@ -36,12 +38,15 @@ The series starts with CNN transfer learning on skin lesion images, moves throug
 | [Lab02](Lab02/Skin-Lesion-Filtering-Effect) | Lab | Effect of spatial filters on CNNs | ISIC 2019, 5 classes | ResNet50, EfficientNet-B0, DenseNet121 with 5 filters | Sharpening helped slightly, Sobel hurt badly |
 | [Lab03](Lab03/Skin-Lesion-Edge-Detection) | Lab | Edge detection and classification | HAM10000 | Sobel, Prewitt, Laplacian, LoG, Canny, SVM, RF, KNN, CNN | Canny was the best detector, edge inputs lowered every model |
 | [Lab04](Lab04/Skin-Lesion-Boundary-Detection) | Assignment | Lesion boundary detection | HAM10000 | Gaussian filter, Canny thresholds, contours | Works only on lesions with sharp borders |
-| [Lab05](Lab05/HOG-Based_Defect-Detection) | Lab | Industrial defect detection | NEU steel surface | HOG, SVM, QC decision module, webcam demo | 86.61% accuracy, 0.9187 F1 |
+| [Lab05](Lab05/HOG-Based_Defect-Detection) | Lab | Industrial defect detection | NEU steel surface | HOG, SVM, QC decision module, webcam demo | Initial comparison 86.61% / 0.9187 F1. Final SVM 85.83% / 0.9135 F1 |
 | [Lab06](Lab06/Landmark-Recognition-SIFT) | Lab | Landmark recognition | 5 landmark image database | SIFT, ratio test, RANSAC homography | 21 of 25 known landmarks found, unknown one rejected |
 | [Lab07](Lab07/GA-HOG-Feature-Selection) | Lab | Genetic algorithm for HOG features | BloodMNIST 128 | HOG, GA feature selection, SVM | 68.8% fewer features, no accuracy gain |
 | [LabMid](LabMid/HOG-SIFT_on_Blood-Cell-Image) | Exam | HOG vs SIFT on blood cells | BloodMNIST 64, 4 classes | HOG + SVM, grid SIFT + SVM, rotation and noise test | SIFT held 79% under noise, HOG fell to 40% |
-| [Lab09](Lab09/Abstract-Intro-CFC-Paper) | Paper | Abstract and introduction (VisionEvac) | Juelich bottleneck video | YOLOv8, ByteTrack, CPU inference | Paper draft (PDF) |
+| [Lab09](Lab09/Abstract-Intro-CFC-Paper) | Paper | Abstract and introduction (VisionEvac) | Juelich bottleneck video | YOLOv8, ByteTrack, CPU inference | [Withdrawn metrics](Lab09/Abstract-Intro-CFC-Paper/README.md) |
 | [Lab10](Lab10/Regression-Comparison) | Assignment | Six regression algorithms | Diamonds, 53,940 rows | LR, Decision Tree, Random Forest, Neural Net, XGBoost, KNN | XGBoost best, R² 0.9829 |
+| [Lab11](Lab11/CNN-Feature-Visualization) | Lab | CNN feature visualization | Image activations | Feature grids and model comparison | [Model notes](Lab11/CNN-Feature-Visualization/assets/metrics.txt) |
+| [Lab12](Lab12/ViT-vs-CNN) | Lab | CNN and Mini-ViT | Original and shuffled inputs | Patch order and positional embeddings | [Results table](Lab12/ViT-vs-CNN/assets/results_table.csv) |
+| [LabFinal](LabFinal/Multi-Scale-Ulcer-Detection) | Exam | Multi-scale ulcer detection | Annotated images | Sliding window and YOLOv8s | [AP and throughput](LabFinal/Multi-Scale-Ulcer-Detection/assets/benchmark_table.csv) |
 
 ## Lab details
 
@@ -62,7 +67,7 @@ Grayscale, Gaussian filter, Canny with three threshold pairs, contour detection,
 <img src="Lab04/Skin-Lesion-Boundary-Detection/assets/final_pipeline.png" alt="Lesion boundary pipeline" width="640">
 
 ### Lab05: HOG-Based Defect Detection
-A steel surface inspection system: preprocessing, HOG features, classifier comparison, HOG parameter study, robustness tests, 6-class defect classification and an ACCEPT / REJECT quality-control module. HOG with an SVM reached 86.61% accuracy and ran at about 55 FPS on a simulated stream. A webcam tool is included, see [Live demo](#live-demo).
+A steel surface inspection system: preprocessing, HOG features, classifier comparison, HOG parameter study, robustness tests, 6-class defect classification and an ACCEPT / REJECT quality-control module. The [initial comparison](Lab05/HOG-Based_Defect-Detection/assets/classifier_comparison.csv) and [final SVM run](Lab05/HOG-Based_Defect-Detection/assets/final_model_metrics.csv) use different stages. The notebook's 55 FPS figure measures a simulated stream. A webcam tool is included, see [Live demo](#live-demo).
 
 <img src="Lab05/HOG-Based_Defect-Detection/assets/11_qc_decisions.png" alt="Quality control decisions" width="640">
 
@@ -72,7 +77,7 @@ Builds a landmark database, extracts SIFT features, matches a query image and dr
 <img src="Lab06/Landmark-Recognition-SIFT/assets/fig_05_localization.png" alt="SIFT landmark localization" width="640">
 
 ### Lab07: Genetic Algorithm for HOG Features
-Adds a genetic algorithm to the HOG pipeline to select features on blood cell images, with a GA settings comparison and bonus tests against random and ANOVA selection. The GA cut the feature count by 68.8% but did not beat the full-feature baseline (macro-F1 78.87% vs 80.23%).
+Adds a genetic algorithm to the HOG pipeline to select features on blood cell images, with a GA settings comparison and bonus tests against random and ANOVA selection. The GA cut the feature count by 68.8% but did not beat the full-feature baseline in the saved notebook.
 
 <img src="Lab07/GA-HOG-Feature-Selection/assets/ga_fitness_curves.png" alt="GA fitness curves" width="640">
 
@@ -82,12 +87,16 @@ Hand-calculated feature lengths, HOG + SVM and fixed-grid SIFT + SVM on four blo
 <img src="LabMid/HOG-SIFT_on_Blood-Cell-Image/assets/q3_sift_keypoints.png" alt="SIFT keypoints on a blood cell" width="360">
 
 ### Lab09: Abstract and Introduction (paper)
-Abstract and introduction of *VisionEvac: CPU-Bound Pedestrian Tracking and Bottleneck Calibration using YOLOv8 and ByteTrack*. [Open the PDF](Lab09/Abstract-Intro-CFC-Paper/vision_evac_cpu_tracker_Paper%20%281%29.pdf).
+Abstract and introduction of *VisionEvac: CPU-Bound Pedestrian Tracking and Bottleneck Calibration using YOLOv8 and ByteTrack*. [Correction](Lab09/Abstract-Intro-CFC-Paper/README.md) · [Historical PDF](Lab09/Abstract-Intro-CFC-Paper/vision_evac_cpu_tracker_Paper%20%281%29.pdf).
 
 ### Lab10: Six Regression Algorithms (Lab Assignment 03)
 Predicts diamond prices with Linear Regression, Decision Tree, Random Forest, Neural Network, XGBoost and KNN on one shared split, with handwritten solutions, error analysis, and overfitting and training time comparison. XGBoost was best (R² 0.9829), Linear Regression was last (R² 0.9048).
 
 <img src="Lab10/Regression-Comparison/assets/27_metric_comparison.png" alt="Regression metric comparison" width="640">
+
+### Lab11, Lab12 and final assessment
+
+Read the [activation notebook](Lab11/CNN-Feature-Visualization/CNN_Feature_Visualization.ipynb), [shuffle experiment](Lab12/ViT-vs-CNN/ViT_vs_CNN.ipynb) and [detection evaluation](LabFinal/Multi-Scale-Ulcer-Detection/Multi_Scale_Ulcer_Detection.ipynb). Inspect saved outputs first. Dataset access, accelerators and library versions may differ across notebooks.
 
 ## Live demo
 
@@ -114,9 +123,12 @@ CV-labs/
 ├── Lab07/GA-HOG-Feature-Selection/
 ├── LabMid/HOG-SIFT_on_Blood-Cell-Image/
 ├── Lab09/Abstract-Intro-CFC-Paper/
-└── Lab10/Regression-Comparison/
+├── Lab10/Regression-Comparison/
+├── Lab11/CNN-Feature-Visualization/
+├── Lab12/ViT-vs-CNN/
+└── LabFinal/Multi-Scale-Ulcer-Detection/
 
-Inside each lab folder:
+Typical notebook lab (Lab09 contains a paper):
 ├── <notebook>.ipynb
 ├── README.md          tasks, results, tables, answers
 └── assets/            figures and CSV tables from the run
@@ -141,13 +153,13 @@ cd CV-labs
 ```
 
 1. Open the notebook of the lab you want, preferably in Google Colab. Lab02 needs a GPU runtime, and Lab01 and Lab03 also train CNNs, so a GPU helps there too.
-2. Run all cells. Datasets are downloaded inside the notebooks (kagglehub, a direct link, or MedMNIST).
+2. Check the individual data and runtime instructions before running cells in a separate copy. Keep original outputs for comparison.
 3. The notebooks save their figures and tables next to themselves. The `assets/` folders in this repository are those saved outputs.
 4. Each lab README has its own run notes where something extra is needed.
 
 ## Disclaimer
 
-The skin lesion and blood cell labs are educational lab work. They are not diagnostic tools and must not be used for medical decisions.
+The skin lesion, ulcer and blood cell labs are educational lab work. They are not diagnostic tools and must not be used for medical decisions.
 
 ## Author
 
